@@ -110,8 +110,8 @@ export const AllowedExcalidrawActiveTools: Record<
 ### Success Criteria:
 
 #### Automated Verification:
-- [ ] TypeScript compiles without errors: `yarn typecheck`
-- [ ] Linting passes: `yarn lint`
+- [x] TypeScript compiles without errors: `yarn typecheck`
+- [x] Linting passes: `yarn lint`
 
 #### Manual Verification:
 - [ ] N/A for this phase (tool not yet functional)
@@ -212,8 +212,8 @@ import {
 ### Success Criteria:
 
 #### Automated Verification:
-- [ ] TypeScript compiles: `yarn typecheck`
-- [ ] Linting passes: `yarn lint`
+- [x] TypeScript compiles: `yarn typecheck`
+- [x] Linting passes: `yarn lint`
 
 #### Manual Verification:
 - [ ] Double-headed arrow button visible in toolbar
@@ -355,9 +355,9 @@ export const canHaveArrowheads = (type: ElementOrToolType): boolean => {
 ### Success Criteria:
 
 #### Automated Verification:
-- [ ] TypeScript compiles: `yarn typecheck`
-- [ ] Linting passes: `yarn lint`
-- [ ] Existing arrow tests pass: `yarn test packages/element/tests/linearElementEditor.test.tsx`
+- [x] TypeScript compiles: `yarn typecheck`
+- [x] Linting passes: `yarn lint`
+- [x] Existing arrow tests pass: `yarn test packages/element/tests/linearElementEditor.test.tsx`
 
 #### Manual Verification:
 - [ ] Select double-headed arrow tool and draw → arrow has arrowheads on both ends
@@ -441,8 +441,8 @@ const LINEAR_ELEMENT_TOOLS = [
 ### Success Criteria:
 
 #### Automated Verification:
-- [ ] TypeScript compiles: `yarn typecheck`
-- [ ] Linting passes: `yarn lint`
+- [x] TypeScript compiles: `yarn typecheck`
+- [x] Linting passes: `yarn lint`
 
 #### Manual Verification:
 - [ ] On mobile view, double-headed arrow appears in linear element popover
@@ -545,10 +545,10 @@ describe("Double-headed arrow serialization", () => {
 ### Success Criteria:
 
 #### Automated Verification:
-- [ ] All new tests pass: `yarn test`
-- [ ] Existing tests still pass: `yarn test packages/element/tests/linearElementEditor.test.tsx packages/excalidraw/tests/flip.test.tsx packages/excalidraw/tests/data/restore.test.ts packages/element/src/__tests__/transform.test.ts`
-- [ ] TypeScript compiles: `yarn typecheck`
-- [ ] Linting passes: `yarn lint`
+- [x] All new tests pass: `yarn test`
+- [x] Existing tests still pass: `yarn test packages/element/tests/linearElementEditor.test.tsx packages/excalidraw/tests/flip.test.tsx packages/excalidraw/tests/data/restore.test.ts packages/element/src/__tests__/transform.test.ts`
+- [x] TypeScript compiles: `yarn typecheck`
+- [x] Linting passes: `yarn lint`
 
 #### Manual Verification:
 - [ ] Test coverage includes all new functionality
@@ -591,9 +591,9 @@ export const hasBackground = (type: ElementOrToolType) =>
 ### Success Criteria:
 
 #### Automated Verification:
-- [ ] Full test suite passes: `yarn test`
-- [ ] TypeScript compiles: `yarn typecheck`
-- [ ] Linting passes: `yarn lint`
+- [x] Full test suite passes: `yarn test`
+- [x] TypeScript compiles: `yarn typecheck`
+- [x] Linting passes: `yarn lint`
 - [ ] Build succeeds: `yarn build`
 
 #### Manual Verification:
