@@ -4918,6 +4918,19 @@ class App extends React.Component<AppProps, AppState> {
                   : ARROW_TYPE.sharp,
             }));
           }
+          if (
+            shape === "doubleArrow" &&
+            this.state.activeTool.type === "doubleArrow"
+          ) {
+            this.setState((prevState) => ({
+              currentItemArrowType:
+                prevState.currentItemArrowType === ARROW_TYPE.sharp
+                  ? ARROW_TYPE.round
+                  : prevState.currentItemArrowType === ARROW_TYPE.round
+                  ? ARROW_TYPE.elbow
+                  : ARROW_TYPE.sharp,
+            }));
+          }
           this.setActiveTool({ type: shape });
           event.stopPropagation();
         } else if (event.key === KEYS.Q) {
@@ -7342,12 +7355,17 @@ class App extends React.Component<AppProps, AppState> {
       this.handleTextOnPointerDown(event, pointerDownState);
     } else if (
       this.state.activeTool.type === "arrow" ||
+      this.state.activeTool.type === "doubleArrow" ||
       this.state.activeTool.type === "line"
     ) {
+      const isDoubleArrow = this.state.activeTool.type === "doubleArrow";
+      const elementType: ExcalidrawLinearElement["type"] =
+        this.state.activeTool.type === "line" ? "line" : "arrow";
       this.handleLinearElementOnPointerDown(
         event,
-        this.state.activeTool.type,
+        elementType,
         pointerDownState,
+        isDoubleArrow,
       );
     } else if (this.state.activeTool.type === "freedraw") {
       this.handleFreeDrawElementOnPointerDown(
@@ -8508,6 +8526,7 @@ class App extends React.Component<AppProps, AppState> {
     event: React.PointerEvent<HTMLElement>,
     elementType: ExcalidrawLinearElement["type"],
     pointerDownState: PointerDownState,
+    isDoubleArrow: boolean = false,
   ): void => {
     if (event.ctrlKey) {
       flushSync(() => {
@@ -8623,13 +8642,14 @@ class App extends React.Component<AppProps, AppState> {
       /* If arrow is pre-arrowheads, it will have undefined for both start and end arrowheads.
       If so, we want it to be null for start and "arrow" for end. If the linear item is not
       an arrow, we want it to be null for both. Otherwise, we want it to use the
-      values from appState. */
+      values from appState. For double-headed arrows, we always use "arrow" for both. */
 
       const { currentItemStartArrowhead, currentItemEndArrowhead } = this.state;
-      const [startArrowhead, endArrowhead] =
-        elementType === "arrow"
-          ? [currentItemStartArrowhead, currentItemEndArrowhead]
-          : [null, null];
+      const [startArrowhead, endArrowhead] = isDoubleArrow
+        ? (["arrow", "arrow"] as const)
+        : elementType === "arrow"
+        ? [currentItemStartArrowhead, currentItemEndArrowhead]
+        : [null, null];
 
       const element =
         elementType === "arrow"
